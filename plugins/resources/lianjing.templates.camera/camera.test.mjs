@@ -24,3 +24,25 @@ test("空间与机位模板保留原画布引用和提示词用途", () => {
     Array.from({ length: 9 }, (_, i) => "KF" + (i + 1)),
   );
 });
+
+test("九格的景别与镜头时长按阅读顺序对应，保留原图方向", () => {
+  const { templates } = JSON.parse(
+    readFileSync(new URL("./manifest.json", import.meta.url), "utf8"),
+  );
+  const { prompt } = templates[0];
+  const shots = Array.from(prompt.matchAll(/\[KF(\d+) \| (\d+)s \| ([\w-]+)\]/g), (m) =>
+    m.slice(1),
+  );
+  assert.deepEqual(shots, [
+    ["1", "3", "ELS"],
+    ["2", "2", "LS"],
+    ["3", "2", "MLS"],
+    ["4", "2", "MS"],
+    ["5", "2", "MCU"],
+    ["6", "2", "CU"],
+    ["7", "1", "ECU"],
+    ["8", "2", "High-Angle"],
+    ["9", "2", "Low-Angle"],
+  ]);
+  assert.match(prompt, /preserve the source image aspect ratio and orientation/);
+});
