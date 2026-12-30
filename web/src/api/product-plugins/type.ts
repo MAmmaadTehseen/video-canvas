@@ -51,4 +51,6 @@ export type PluginPreflight = {
   expiresAt: string;
   expectedRevision: number;
   addedPermissions: string[];
+  /** 仅宿主明确允许设置分发范围时才可勾选。 */
+  supportsPersonal?: boolean;
 };
