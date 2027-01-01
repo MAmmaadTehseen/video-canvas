@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  --bg: oklch(1 0 0);
+  --fg: oklch(0.145 0 0);
+  --soft: oklch(0.97 0 0);
+  --line: oklch(0.922 0 0);
+  --hint: oklch(0.556 0 0);
+  --danger: oklch(0.577 0.245 27.325);
+  --primary: oklch(0.205 0 0);
+  --on-primary: oklch(0.985 0 0);
+  color-scheme: light;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  height: 100%;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--fg);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+main.dark {
+  --bg: oklch(0.145 0 0);
+  --fg: oklch(0.985 0 0);
+  --soft: oklch(0.269 0 0);
+  --line: oklch(1 0 0 / 10%);
+  --hint: oklch(0.708 0 0);
+  --danger: oklch(0.704 0.191 22.216);
+  --primary: oklch(0.922 0 0);
+  --on-primary: oklch(0.205 0 0);
+  color-scheme: dark;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-width: 0;
+  min-height: 36px;
+}
+button {
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+button:hover:enabled {
+  background: var(--soft);
+}
+button:active:enabled {
+  transform: scale(0.97);
+}
+.primary,
+.primary:hover:enabled {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 550;
+}
+.primary:hover:enabled {
+  opacity: 0.9;
+}
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+p,
+h2 {
+  margin: 0;
+}
+small,
+p,
+#notice {
+  color: var(--hint);
+  font-size: 13px;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+#notice {
+  flex: 1;
+  min-width: 140px;
+}
+#notice[role="alert"] {
+  color: var(--danger);
+}
+@media (max-width: 740px) {
+  main {
+    grid-template-rows: 1fr auto;
+  }
+  footer {
+    padding: 12px;
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    justify-content: flex-end;
+  }
+  #notice {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:active:enabled {
+    transform: none;
+  }
+}
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(304px, 32%, 400px);
+  min-height: 0;
+  overflow: auto;
+}
+figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin: 0;
+  padding: 20px;
+  min-height: 300px;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: repeating-conic-gradient(var(--soft) 0 25%, var(--bg) 25% 50%) 0/24px 24px;
+}
+#preview {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  cursor: crosshair;
+  object-fit: contain;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--hint);
+  text-align: center;
+}
+aside {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+}
+header,
+.swatch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#reset {
+  font-size: 13px;
+  color: var(--hint);
+  border: 0;
+  padding: 4px 8px;
+}
+#colors {
+  display: grid;
+  gap: 12px;
+}
+.chip {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+input,
+textarea {
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  color: var(--fg);
+}
+.swatch input {
+  border: 0;
+  flex: 1;
+  padding: 4px;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 80px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 550;
+}
+#copy {
+  align-self: flex-start;
+}
+@media (max-width: 740px) {
+  section {
+    display: block;
+    overflow: visible;
+  }
+  figure {
+    height: 40vh;
+    padding: 12px;
+  }
+  aside {
+    border: 0;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+    padding: 12px;
+    gap: 12px;
+  }
+  .chip {
+    height: 40px;
+    width: 40px;
+  }
+  #colors {
+    gap: 8px;
+  }
+}
