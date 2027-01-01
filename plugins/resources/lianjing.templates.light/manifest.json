@@ -1,0 +1,16 @@
+{
+  "pluginId": "lianjing.templates.light",
+  "version": "1.0.1",
+  "author": { "name": "quchenchen", "url": "https://github.com/quchenchen/" },
+  "surface": "canvas.imagePrompt.templates",
+  "templates": [
+    {
+      "id": "cinematic_light_correction",
+      "name": "电影级光影校正",
+      "group": "质感调节",
+      "usage": "修正电影灯光，使场景更真实",
+      "prompt": "Cinematically refine the source image lighting.\n\nOutput requirements:\n- Improve light hierarchy, shadow structure, exposure balance, and atmosphere.\n- Preserve the source image aspect ratio, canvas dimensions, and orientation exactly.\n- Keep the same scene, same characters, and same camera framing.\n- Do not turn the image into a different composition.\n- Fill the whole existing canvas; do not add black bars, borders, or letterboxing.\n- Final output must remain a single frame with no collage, UI, watermark, or text.",
+      "icon": "sun"
+    }
+  ]
+}
