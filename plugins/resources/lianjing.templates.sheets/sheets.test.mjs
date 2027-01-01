@@ -4,9 +4,16 @@ import test from "node:test";
 
 test("设定图模板保留原画布引用和提示词用途", () => {
   const pack = JSON.parse(readFileSync(new URL("./manifest.json", import.meta.url), "utf8"));
-  assert.deepEqual(Object.keys(pack).sort(), ["pluginId", "surface", "templates", "version"]);
+  assert.deepEqual(Object.keys(pack).sort(), [
+    "author",
+    "pluginId",
+    "surface",
+    "templates",
+    "version",
+  ]);
   assert.equal(pack.pluginId, "lianjing.templates.sheets");
-  assert.equal(pack.version, "1.0.0");
+  assert.equal(pack.version, "1.0.1");
+  assert.deepEqual(pack.author, { name: "quchenchen", url: "https://github.com/quchenchen/" });
   assert.equal(pack.surface, "canvas.imagePrompt.templates");
   const expected = [
     ["character_face_three_view", "user", "three-view face"],
