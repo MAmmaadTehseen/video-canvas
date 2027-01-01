@@ -442,6 +442,8 @@ func NewApp(cfg *config.Config) (*App, error) {
 		agentProxy.WithRoleLookup(roleLookup)
 	}
 	engineHTTP := router.New(cfg.Server.Mode, cfg.JWT.Secret, router.Handlers{
+		ProductPlugin:       NewProductPluginHandler(db),
+		PluginMarket:        &handler.PluginMarketHandler{Market: service.NewPluginMarket(repository.NewProductPluginRepository(db), newProductService(db), cfg.Market.API, cfg.Market.Web, cfg.AI.SecretKey)},
 		PricingSettings:     handler.NewPricingSettingsHandler(pricingSvc),
 		AgentProxy:          agentProxy,
 		Health:              handler.NewHealthHandler(db, rdb),

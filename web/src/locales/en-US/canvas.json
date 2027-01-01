@@ -1,4 +1,25 @@
 {
+  "productPlugins": {
+    "video": {
+      "start": "Start",
+      "end": "End",
+      "audio": "Keep audio",
+      "stage": "Stage frame",
+      "remove": "Remove frame",
+      "retry": "Retry",
+      "time": "Playhead",
+      "limit": "Choose distinct times, up to 9 frames",
+      "encoding": "Encoding"
+    },
+    "processing": "Working…",
+    "verifyFailed": "Could not verify the plugin status. Try again.",
+    "resize": "Resize selection",
+    "undo": "Undo last adjustment",
+    "close": "Close plugin",
+    "loading": "Opening plugin…",
+    "sourceChanged": "The canvas, image, or plugin changed. Close and reopen the plugin.",
+    "failed": "The plugin action failed. Try again."
+  },
   "characterUi": {
     "namedPlayPause": "{{label}} (click to preview or pause)",
     "pauseNamed": "Pause preview: {{label}}",

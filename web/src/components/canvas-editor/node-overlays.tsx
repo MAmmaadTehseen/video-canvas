@@ -1,3 +1,6 @@
+import { useProductPluginCatalog } from "@/product-plugins/catalog";
+import { pluginKey, pluginToolbarActions } from "@/product-plugins/actions";
+import { PluginToolbar } from "@/product-plugins/toolbar";
 import { useCallback, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { NodeToolbar, Position, useStore } from "@xyflow/react";
@@ -103,6 +106,20 @@ export function NodeOverlays({
   const previewNode = useNodePreview();
   const library = useCanvasSessionLibrary(personalCanvasLibrary);
   const { toolbarExtra, toolbarVisible, readOnly } = useNodeExtensions();
+  const plugins = useProductPluginCatalog();
+  const [activePlugin, setActivePlugin] = useState<string | null>(null);
+  const availablePlugins =
+    (data.kind === "image" || data.kind === "video") &&
+    data.src &&
+    data.assetId &&
+    !data.src.startsWith("blob:") &&
+    data.uploadProgress === undefined &&
+    data.status !== "running" &&
+    (!data.mediaType || data.mediaType === data.kind)
+      ? plugins.filter((item) => item.manifest.contributions[0]?.nodeTypes?.[0] === data.kind)
+      : [];
+  const plugin = availablePlugins.find((entry) => pluginKey(entry) === activePlugin);
+
   const { width, shift } = usePanelPlacement(id);
   const paneBusy = usePaneBusy();
   const nodeDragging = useNodeDragging(id);
@@ -156,6 +173,14 @@ export function NodeOverlays({
     hasEpisodeUsage || importedRelations ? () => true : toolbarVisible,
     readOnly,
   );
+  const pluginButtons = pluginToolbarActions(availablePlugins, (entry) => {
+    leaveImageEditModes();
+    setActivePlugin(pluginKey(entry));
+  });
+  const toolbarConfig =
+    toolbarMode === "full"
+      ? { ...config, actions: [...config.actions, ...pluginButtons.actions] }
+      : EXTRA_ONLY_CONFIG;
   /** 点「扩图」：只进入扩图模式、摆出框和面板，不生成任何图片；没有能做扩图的模型就不进 */
   const startOutpaint = useCallback(() => {
     if (imageModels.status !== "ready") {
@@ -270,6 +295,18 @@ export function NodeOverlays({
   // 拖着这个节点时两块都收起，松手后重新浮出来
   if (nodeDragging) return null;
 
+  if (plugin && data.src && data.assetId) {
+    return (
+      <PluginToolbar
+        key={pluginKey(plugin)}
+        id={id}
+        data={{ ...data, src: data.src, assetId: data.assetId }}
+        entry={plugin}
+        close={() => setActivePlugin(null)}
+      />
+    );
+  }
+
   // 扩图模式：框 + 面板取代平时的功能区和生成面板
   if (outpainting) return <OutpaintOverlay id={id} data={mediaData} />;
 
@@ -299,10 +336,10 @@ export function NodeOverlays({
             style={{ pointerEvents: fade.pointerEvents }}
           >
             <NodeActionBar
-              config={toolbarMode === "full" ? config : EXTRA_ONLY_CONFIG}
+              config={toolbarConfig}
               label={label}
               gate={gate}
-              onAction={onAction}
+              onAction={{ ...onAction, ...pluginButtons.handlers }}
               onTail={onTail}
               libraryDisabledReason={library?.disabledReason}
               onGridPick={startGridSplit}
