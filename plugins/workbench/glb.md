@@ -1,6 +1,8 @@
 # GLB 浏览器适配器声明
 
-[`glb.mjs`](glb.mjs) 默认导出只读的 `geometry.v1` 声明，使用 `example.glb` 标识，版本为 `1.0.0`。集成方可离线读取适配器名称、运行器版本及允许的预设。
+[`glb.mjs`](glb.mjs) 默认导出只读的 `geometry.v1` 声明，使用 `example.glb` 标识，版本为 `1.0.1`。集成方可离线读取适配器名称、运行器版本及允许的预设。
+
+本版仅补充插件声明作者 [quchenchen](https://github.com/quchenchen/)，运行器版本保持不变。署名仅供展示，不代表运行器归属、身份认证或授权。署名与几何声明按 SDK v0.1.0 核对。声明包不包含运行器，不能据此推断宿主已接入或通过安全评估。
 
 - 适配器为 `glb.browser.v1`，匹配的运行器版本为 `1.0.0`。
 - 预设包括 `obj`、`fbx`、`simplify`、`materials`、`rig`。
