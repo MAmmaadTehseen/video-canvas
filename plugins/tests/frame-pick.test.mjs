@@ -1,5 +1,6 @@
 import { test, expect } from "bun:test";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { JSDOM } from "../../web/node_modules/jsdom";
 import { checkVideoRequest, readVideoResult } from "../../web/src/product-plugins/video";
@@ -31,6 +32,27 @@ const until = async (check) => {
 
 // 打包不引入宿主。测试直接与画布中的公开时间规则对照。
 const loadTiming = () => import("../candidates/community.frame-pick/1.0.2/timing.js");
+
+test("仅新版增加包作者署名，原版清单和权限保持不变", () => {
+  const readManifest = (version) =>
+    JSON.parse(
+      readFileSync(
+        new URL(`../candidates/community.frame-pick/${version}/manifest.json`, import.meta.url),
+        "utf8",
+      ),
+    );
+  const original = readManifest("1.0.2");
+  expect(original.version).toBe("1.0.2");
+  expect(original).not.toHaveProperty("author");
+  const updated = readManifest("1.0.3");
+  expect(updated).toEqual({
+    ...original,
+    version: "1.0.3",
+    author: { name: "quchenchen", url: "https://github.com/quchenchen/" },
+  });
+  const manifest = JSON.parse(file("manifest.json"));
+  expect(manifest).toEqual(manifest.version === original.version ? original : updated);
+});
 
 test("时间对齐 · 分段中点按宿主精度舍入，空时长或空分段不给出时刻", async () => {
   const timing = await loadTiming();
@@ -74,7 +96,6 @@ test("真实 ZIP 只为当前视频注册一次 V2 挑帧，没有读取选择�
   const manifest = JSON.parse(file("manifest.json"));
   expect(manifest).toMatchObject({
     pluginId: "community.frame-pick",
-    version: "1.0.2",
     hostRange: "=0.8.5",
     schemaVersion: 2,
     sdkVersion: 2,
