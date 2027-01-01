@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "sdkVersion": 2,
+  "pluginId": "community.frame-pick",
+  "version": "1.0.3",
+  "author": { "name": "quchenchen", "url": "https://github.com/quchenchen/" },
+  "title": "视频挑帧",
+  "hostRange": "=0.8.5",
+  "entry": "dist/main.js",
+  "ui": "ui/panel.json",
+  "permissions": [
+    "canvas.video.read",
+    "canvas.video.metadata",
+    "canvas.video.thumbnails",
+    "canvas.video.frame",
+    "canvas.asset.create",
+    "canvas.node.create",
+    "canvas.history.commit"
+  ],
+  "contributions": [
+    {
+      "surface": "canvas.nodeToolbar",
+      "nodeTypes": ["video"],
+      "actionId": "pick",
+      "label": "挑帧",
+      "icon": "proportions",
+      "panel": "pick"
+    }
+  ]
+}
