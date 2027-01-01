@@ -4,9 +4,16 @@ import test from "node:test";
 
 test("空间与机位模板保留原画布引用和提示词用途", () => {
   const pack = JSON.parse(readFileSync(new URL("./manifest.json", import.meta.url), "utf8"));
-  assert.deepEqual(Object.keys(pack).sort(), ["pluginId", "surface", "templates", "version"]);
+  assert.deepEqual(Object.keys(pack).sort(), [
+    "author",
+    "pluginId",
+    "surface",
+    "templates",
+    "version",
+  ]);
   assert.equal(pack.pluginId, "lianjing.templates.camera");
-  assert.equal(pack.version, "1.0.0");
+  assert.equal(pack.version, "1.0.1");
+  assert.deepEqual(pack.author, { name: "quchenchen", url: "https://github.com/quchenchen/" });
   assert.equal(pack.surface, "canvas.imagePrompt.templates");
   const expected = [["multi_camera_nine_grid", "grid", "3x3"]];
   assert.equal(pack.templates.length, expected.length);
