@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": 1,
+  "pluginId": "community.palette",
+  "version": "1.0.1",
+  "title": "图片取色",
+  "hostRange": ">=0.8.5 <=0.8.7",
+  "entry": "dist/main.js",
+  "ui": "ui/panel.json",
+  "permissions": [
+    "canvas.image.read",
+    "canvas.asset.create",
+    "canvas.node.create",
+    "canvas.history.commit"
+  ],
+  "contributions": [
+    {
+      "surface": "canvas.nodeToolbar",
+      "nodeTypes": ["image"],
+      "actionId": "palette",
+      "label": "取色",
+      "icon": "lightbulb",
+      "panel": "palette"
+    }
+  ]
+}
