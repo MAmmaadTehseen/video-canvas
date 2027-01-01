@@ -1,0 +1,16 @@
+{
+  "pluginId": "lianjing.templates.camera",
+  "version": "1.0.1",
+  "author": { "name": "quchenchen", "url": "https://github.com/quchenchen/" },
+  "surface": "canvas.imagePrompt.templates",
+  "templates": [
+    {
+      "id": "multi_camera_nine_grid",
+      "name": "多机位九宫格",
+      "group": "空间与机位",
+      "usage": "生成一个 3x3 九宫格的多机位联系表",
+      "prompt": "Generate a libtv-style 3x3 director multi-camera contact sheet from the source image.\n\nOutput requirements:\n- Final output must be one readable 3x3 grid contact sheet, not nine separate images.\n- Keep the same primary subject, same costume, same scene, same time moment, and same action.\n- Do not add new characters, new dialogue, new story events, or unrelated props.\n- Each cell must preserve the source image aspect ratio and orientation.\n- Do not crop each camera view into a different ratio.\n- Vary only camera coverage: shot size, camera height, lens distance, and angle.\n- Each panel must look like a usable director coverage frame from the same shot setup.\n- Add a small white label in the upper-left corner of every cell.\n- Use exactly these nine labels and shot types in reading order:\n  [KF1 | 3s | ELS] extreme long shot / full environment,\n  [KF2 | 2s | LS] long shot / full body,\n  [KF3 | 2s | MLS] medium long shot,\n  [KF4 | 2s | MS] medium shot,\n  [KF5 | 2s | MCU] medium close-up,\n  [KF6 | 2s | CU] close-up,\n  [KF7 | 1s | ECU] extreme close-up of the key hand/object/detail,\n  [KF8 | 2s | High-Angle] high-angle view,\n  [KF9 | 2s | Low-Angle] low-angle view.\n- Use thin dark grid lines between cells; no large white gutters, no decorative border.\n- Fill the whole output canvas; do not add black bars, letterboxing, UI, or watermark.\n- Preserve identity, costume, lighting mood, color tone, and scene continuity across all cells.",
+      "icon": "grid"
+    }
+  ]
+}
