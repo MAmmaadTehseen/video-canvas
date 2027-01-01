@@ -1,5 +1,6 @@
 import { test, expect } from "bun:test";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { JSDOM } from "../../web/node_modules/jsdom";
 import {
@@ -32,13 +33,33 @@ async function until(check) {
   }
 }
 
+test("仅新版增加包作者署名，原版清单和权限保持不变", () => {
+  const readManifest = (version) =>
+    JSON.parse(
+      readFileSync(
+        new URL(`../candidates/community.palette/${version}/manifest.json`, import.meta.url),
+        "utf8",
+      ),
+    );
+  const original = readManifest("1.0.0");
+  expect(original.version).toBe("1.0.0");
+  expect(original).not.toHaveProperty("author");
+  const updated = readManifest("1.0.1");
+  expect(updated).toEqual({
+    ...original,
+    version: "1.0.1",
+    author: { name: "quchenchen", url: "https://github.com/quchenchen/" },
+  });
+  const manifest = JSON.parse(file("manifest.json"));
+  expect(manifest).toEqual(manifest.version === original.version ? original : updated);
+});
+
 test("独立 V1 自定义取色面板，四项权限，无写原图或读取其他节点权限", () => {
   expect(
     execFileSync("unzip", ["-Z1", zip], { encoding: "utf8" }).trim().split("\n").sort(),
   ).toEqual(["dist/main.js", "manifest.json", "ui/panel.json"]);
   expect(JSON.parse(file("manifest.json"))).toMatchObject({
     pluginId: "community.palette",
-    version: "1.0.0",
     schemaVersion: 1,
     sdkVersion: 1,
     hostRange: "=0.8.5",
